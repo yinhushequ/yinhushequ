@@ -1,0 +1,1639 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>银湖社区党群服务中心</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#1d4ed8',
+                        secondary: '#0369a1',
+                        accent: '#059669',
+                    },
+                    fontFamily: {
+                        sans: ['Noto Sans SC', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Noto Sans SC', sans-serif;
+        }
+        .tab-active {
+            background: linear-gradient(135deg, #1d4ed8 0%, #0369a1 100%);
+            color: white;
+            box-shadow: 0 4px 15px rgba(29, 78, 216, 0.3);
+        }
+        .course-card {
+            transition: all 0.3s ease;
+        }
+        .course-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.1);
+        }
+        .fade-in {
+            animation: fadeIn 0.4s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .hero-bg {
+            background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 50%, #0369a1 100%);
+        }
+        .modal-open {
+            overflow: hidden;
+        }
+        .filter-btn {
+            padding: 6px 18px;
+            border-radius: 9999px;
+            font-size: 14px;
+            font-weight: 500;
+            color: #6b7280;
+            background: #f3f4f6;
+            border: none;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+        .filter-btn:hover {
+            background: #e5e7eb;
+            color: #374151;
+        }
+        .filter-btn-active {
+            background: linear-gradient(135deg, #1d4ed8 0%, #0369a1 100%);
+            color: white;
+            box-shadow: 0 2px 10px rgba(29, 78, 216, 0.25);
+        }
+        .filter-btn-active:hover {
+            background: linear-gradient(135deg, #1d4ed8 0%, #0369a1 100%);
+            color: white;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+
+    <!-- 顶部横幅 -->
+    <header class="hero-bg text-white">
+        <div class="max-w-6xl mx-auto px-6 py-12 text-center">
+            <h1 class="text-3xl md:text-4xl font-bold mb-3">银湖社区党群服务中心</h1>
+            <p class="text-blue-100 text-lg">2026年下半年“政府+商业+公益”</p>
+            <p class="text-blue-100 text-lg">多元化运营服务项目</p>
+            <div class="mt-6 flex justify-center gap-4 text-sm flex-wrap">
+                <span class="bg-white/20 px-4 py-2 rounded-full">服务周期：2026.09 - 2027.01</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- 分类切换标签 -->
+    <main class="max-w-6xl mx-auto px-6 -mt-8">
+        <div class="bg-white rounded-2xl shadow-lg p-2 mb-10 flex gap-2 justify-center">
+            <button onclick="switchTab('children')" id="tab-children" class="tab-active flex-1 md:flex-none px-8 py-3 rounded-xl font-medium text-base transition-all duration-300">
+                幼儿阶段
+            </button>
+            <button onclick="switchTab('teen')" id="tab-teen" class="flex-1 md:flex-none px-8 py-3 rounded-xl font-medium text-base text-gray-600 hover:bg-gray-100 transition-all duration-300">
+                青少年阶段
+            </button>
+            <button onclick="switchTab('adult')" id="tab-adult" class="flex-1 md:flex-none px-8 py-3 rounded-xl font-medium text-base text-gray-600 hover:bg-gray-100 transition-all duration-300">
+                成人阶段
+            </button>
+        </div>
+
+        <!-- 幼儿阶段 -->
+        <section id="panel-children" class="course-panel fade-in">
+            <div class="flex items-center justify-between mb-6">
+                <h2 class="text-2xl font-bold text-gray-800">幼儿项目（4-7岁）</h2>
+                <span class="text-gray-500 text-sm">共 5 个项目</span>
+            </div>
+            <div class="flex gap-2 mb-6" id="filter-children">
+                <button onclick="filterCourses('children', 'all')" class="filter-btn filter-btn-active" data-filter="all">全部</button>
+                <button onclick="filterCourses('children', '兴趣类')" class="filter-btn" data-filter="兴趣类">兴趣类</button>
+                <button onclick="filterCourses('children', '运动类')" class="filter-btn" data-filter="运动类">运动类</button>
+            </div>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="course-card bg-white rounded-xl shadow-md overflow-hidden border border-gray-100">
+                    <div class="h-3 bg-gradient-to-r from-orange-400 to-amber-500"></div>
+                    <div class="p-6">
+                        <div class="flex items-center gap-2 mb-3">
+                            <span class="bg-orange-100 text-orange-600 text-xs px-2 py-1 rounded-full">运动类</span>
+                            <span class="bg-gray-100 text-gray-500 text-xs px-2 py-1 rounded-full">5-7岁</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-gray-800 mb-2">幼儿篮球启蒙班</h3>
+                        <p class="text-red-500 text-sm mb-4">小篮球体适能教学，结合体育游戏培养运动兴趣，提升平衡、协调等基础素质。</p>
+                        <div class="space-y-2 text-sm text-gray-600">
+                            <div class="flex justify-between">
+                                <span>上课时间</span>
+                                <span class="font-medium">周五 17:00-18:30</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>招募人数</span>
+                                <span class="font-medium">10人/班（5人起开）</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>服务费用</span>
+                                <span class="font-medium text-primary">90元/节（1080元/12节）</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>上课地点</span>
+                                <span class="font-medium">银湖社区金碧苑小区维体健身场馆</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>服务供应商</span>
+                                <span class="font-medium text-primary cursor-pointer hover:underline" onclick="showOrg('xinggaodu')">星高度篮球</span>
+                            </div>
+                        </div>
+                        <a href="https://f.wps.cn/g/YZLrbmHs/" target="_self" class="block w-full mt-5 bg-primary/10 text-primary py-2 rounded-lg hover:bg-primary/20 transition font-medium text-center no-underline">
+                            立即报名
+                        </a>
+                        <button onclick="showCourseImage(this)" data-img="images/1.jpg" class="block w-full mt-2 bg-gray-100 text-gray-600 py-2 rounded-lg hover:bg-gray-200 transition font-medium text-center">
+                            扫码进群
+                        </button>
+                    </div>
+                </div>
+
+                <div class="course-card bg-white rounded-xl shadow-md overflow-hidden border border-gray-100">
+                    <div class="h-3 bg-gradient-to-r from-pink-400 to-rose-500"></div>
+                    <div class="p-6">
+                        <div class="flex items-center gap-2 mb-3">
+                            <span class="bg-pink-100 text-pink-600 text-xs px-2 py-1 rounded-full">兴趣类</span>
+                            <span class="bg-gray-100 text-gray-500 text-xs px-2 py-1 rounded-full">5-7岁</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-gray-800 mb-2">少儿舞蹈启蒙班</h3>
+                        <p class="text-red-500 text-sm mb-4">趣味启蒙教学，塑造形体气质，培养节奏感与舞台表现力，寓教于乐。</p>
+                        <div class="space-y-2 text-sm text-gray-600">
+                            <div class="flex justify-between">
+                                <span>上课时间</span>
+                                <span class="font-medium">周二 17:00-18:00、周六 16:00-17:00</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>招募人数</span>
+                                <span class="font-medium">5人起成班</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>服务费用</span>
+                                <span class="font-medium text-primary">90元/节（2160元/24节）</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>上课地点</span>
+                                <span class="font-medium">银湖社区党群服务中心</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>服务供应商</span>
+                                <span class="font-medium text-primary cursor-pointer hover:underline" onclick="showOrg('mengwutai')">梦舞台舞蹈</span>
+                            </div>
+                        </div>
+                        <a href="https://f.wps.cn/g/YZLrbmHs/" target="_self" class="block w-full mt-5 bg-primary/10 text-primary py-2 rounded-lg hover:bg-primary/20 transition font-medium text-center no-underline">
+                            立即报名
+                        </a>
+                        <button onclick="showCourseImage(this)" data-img="images/2.jpg" class="block w-full mt-2 bg-gray-100 text-gray-600 py-2 rounded-lg hover:bg-gray-200 transition font-medium text-center">
+                            扫码进群
+                        </button>
+                    </div>
+                </div>
+
+                <div class="course-card bg-white rounded-xl shadow-md overflow-hidden border border-gray-100">
+                    <div class="h-3 bg-gradient-to-r from-blue-400 to-cyan-500"></div>
+                    <div class="p-6">
+                        <div class="flex items-center gap-2 mb-3">
+                            <span class="bg-blue-100 text-blue-600 text-xs px-2 py-1 rounded-full">兴趣类</span>
+                            <span class="bg-gray-100 text-gray-500 text-xs px-2 py-1 rounded-full">4-6岁</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-gray-800 mb-2">双师英文律动（AI）初阶班</h3>
+                        <p class="text-red-500 text-sm mb-4">AI双师沉浸式课堂，原版阅读+律动游戏+音乐剧，趣味培养英语语感。</p>
+                        <div class="space-y-2 text-sm text-gray-600">
+                            <div class="flex justify-between">
+                                <span>上课时间</span>
+                                <span class="font-medium">周五 17:10-18:10</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>招募人数</span>
+                                <span class="font-medium">20人/班</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>服务费用</span>
+                                <span class="font-medium text-primary">49元/节（980元/20节）</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>上课地点</span>
+                                <span class="font-medium">银湖社区党群服务中心</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>服务供应商</span>
+                                <span class="font-medium text-primary cursor-pointer hover:underline" onclick="showOrg('qingwu')">青梧智创</span>
+                            </div>
+                        </div>
+                        <a href="https://f.wps.cn/g/YZLrbmHs/" target="_self" class="block w-full mt-5 bg-primary/10 text-primary py-2 rounded-lg hover:bg-primary/20 transition font-medium text-center no-underline">
+                            立即报名
+                        </a>
+                        <button onclick="showCourseImage(this)" data-img="images/3.jpg" class="block w-full mt-2 bg-gray-100 text-gray-600 py-2 rounded-lg hover:bg-gray-200 transition font-medium text-center">
+                            扫码进群
+                        </button>
+                    </div>
+                </div>
+
+                <div class="course-card bg-white rounded-xl shadow-md overflow-hidden border border-gray-100">
+                    <div class="h-3 bg-gradient-to-r from-purple-400 to-violet-500"></div>
+                    <div class="p-6">
+                        <div class="flex items-center gap-2 mb-3">
+                            <span class="bg-purple-100 text-purple-600 text-xs px-2 py-1 rounded-full">兴趣类</span>
+                            <span class="bg-gray-100 text-gray-500 text-xs px-2 py-1 rounded-full">5-7岁</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-gray-800 mb-2">乐高编程</h3>
+                        <p class="text-red-500 text-sm mb-4">积木式编程入门，动手搭建+逻辑思维训练，激发孩子科学探索兴趣。</p>
+                        <div class="space-y-2 text-sm text-gray-600">
+                            <div class="flex justify-between">
+                                <span>上课时间</span>
+                                <span class="font-medium">周二、周五 17:00-18:00</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>招募人数</span>
+                                <span class="font-medium">20人/班（5人起开）</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>服务费用</span>
+                                <span class="font-medium text-primary">50元/节（1700元/34节）</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>上课地点</span>
+                                <span class="font-medium">银湖社区党群服务中心</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>服务供应商</span>
+                                <span class="font-medium text-primary cursor-pointer hover:underline" onclick="showOrg('siqige')">思齐阁教育</span>
+                            </div>
+                        </div>
+                        <a href="https://f.wps.cn/g/YZLrbmHs/" target="_self" class="block w-full mt-5 bg-primary/10 text-primary py-2 rounded-lg hover:bg-primary/20 transition font-medium text-center no-underline">
+                            立即报名
+                        </a>
+                        <button onclick="showCourseImage(this)" data-img="images/4.jpg" class="block w-full mt-2 bg-gray-100 text-gray-600 py-2 rounded-lg hover:bg-gray-200 transition font-medium text-center">
+                            扫码进群
+                        </button>
+                    </div>
+                </div>
+
+                <div class="course-card bg-white rounded-xl shadow-md overflow-hidden border border-gray-100">
+                    <div class="h-3 bg-gradient-to-r from-amber-400 to-orange-500"></div>
+                    <div class="p-6">
+                        <div class="flex items-center gap-2 mb-3">
+                            <span class="bg-amber-100 text-amber-600 text-xs px-2 py-1 rounded-full">兴趣类</span>
+                            <span class="bg-gray-100 text-gray-500 text-xs px-2 py-1 rounded-full">5-7岁</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-gray-800 mb-2">小主持人班</h3>
+                        <p class="text-red-500 text-sm mb-4">发音朗诵与表达训练，克服当众讲话紧张，提升自信心与语言感染力。</p>
+                        <div class="space-y-2 text-sm text-gray-600">
+                            <div class="flex justify-between">
+                                <span>上课时间</span>
+                                <span class="font-medium">周一 17:00-18:30</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>招募人数</span>
+                                <span class="font-medium">20人/班（5人起开）</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>服务费用</span>
+                                <span class="font-medium text-primary">79元/节（948元/12节）</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>上课地点</span>
+                                <span class="font-medium">银湖社区党群服务中心</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>服务供应商</span>
+                                <span class="font-medium text-primary cursor-pointer hover:underline" onclick="showOrg('yinchuang')">音创世纪</span>
+                            </div>
+                        </div>
+                        <a href="https://f.wps.cn/g/YZLrbmHs/" target="_self" class="block w-full mt-5 bg-primary/10 text-primary py-2 rounded-lg hover:bg-primary/20 transition font-medium text-center no-underline">
+                            立即报名
+                        </a>
+                        <button onclick="showCourseImage(this)" data-img="images/5.jpg" class="block w-full mt-2 bg-gray-100 text-gray-600 py-2 rounded-lg hover:bg-gray-200 transition font-medium text-center">
+                            扫码进群
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 青少年阶段 -->
+        <section id="panel-teen" class="course-panel hidden">
+            <div class="flex items-center justify-between mb-6">
+                <h2 class="text-2xl font-bold text-gray-800">青少年项目（7-18岁）</h2>
+                <span class="text-gray-500 text-sm">共 19个项目</span>
+            </div>
+            <div class="flex gap-2 mb-6" id="filter-teen">
+                <button onclick="filterCourses('teen', 'all')" class="filter-btn filter-btn-active" data-filter="all">全部</button>
+                <button onclick="filterCourses('teen', '兴趣类')" class="filter-btn" data-filter="兴趣类">兴趣类</button>
+                <button onclick="filterCourses('teen', '运动类')" class="filter-btn" data-filter="运动类">运动类</button>
+            </div>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="course-card bg-white rounded-xl shadow-md overflow-hidden border border-gray-100">
+                    <div class="h-3 bg-gradient-to-r from-teal-400 to-cyan-500"></div>
+                    <div class="p-6">
+                        <div class="flex items-center gap-2 mb-3">
+                            <span class="bg-teal-100 text-teal-600 text-xs px-2 py-1 rounded-full">兴趣类</span>
+                            <span class="bg-gray-100 text-gray-500 text-xs px-2 py-1 rounded-full">7-9岁</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-gray-800 mb-2">硬笔书法班</h3>
+                        <p class="text-red-500 text-sm mb-4">规范握笔姿势与书写结构，系统训练硬笔书法，练就工整美观字体。</p>
+                        <div class="space-y-2 text-sm text-gray-600">
+                            <div class="flex justify-between">
+                                <span>上课时间</span>
+                                <span class="font-medium">周一、周三 17:20-18:30</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>招募人数</span>
+                                <span class="font-medium">15人/班（8人起开）</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>服务费用</span>
+                                <span class="font-medium text-primary">69元/节（2346元/34节）</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>上课地点</span>
+                                <span class="font-medium">银湖社区党群服务中心</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>服务供应商</span>
+                                <span class="font-medium text-primary cursor-pointer hover:underline" onclick="showOrg('maitian')">麦田教育</span>
+                            </div>
+                        </div>
+                        <a href="https://f.wps.cn/g/YZLrbmHs/" target="_self" class="block w-full mt-5 bg-primary/10 text-primary py-2 rounded-lg hover:bg-primary/20 transition font-medium text-center no-underline">
+                            立即报名
+                        </a>
+                        <button onclick="showCourseImage(this)" data-img="images/6.jpg" class="block w-full mt-2 bg-gray-100 text-gray-600 py-2 rounded-lg hover:bg-gray-200 transition font-medium text-center">
+                            扫码进群
+                        </button>
+                    </div>
+                </div>
+
+                <div class="course-card bg-white rounded-xl shadow-md overflow-hidden border border-gray-100">
+                    <div class="h-3 bg-gradient-to-r from-green-400 to-emerald-500"></div>
+                    <div class="p-6">
+                        <div class="flex items-center gap-2 mb-3">
+                            <span class="bg-green-100 text-green-600 text-xs px-2 py-1 rounded-full">运动类</span>
+                            <span class="bg-gray-100 text-gray-500 text-xs px-2 py-1 rounded-full">7-12岁</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-gray-800 mb-2">乒乓球青少年班</h3>
+                        <p class="text-red-500 text-sm mb-4">专业教练指导，基础动作与攻防技巧系统训练，提升反应与专注力。</p>
+                        <div class="space-y-2 text-sm text-gray-600">
+                            <div class="flex justify-between">
+                                <span>上课时间</span>
+                                <span class="font-medium">周三、周四 17:10-18:10/18:20-19:20</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>招募人数</span>
+                                <span class="font-medium">8人/班（4人起开）</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>服务费用</span>
+                                <span class="font-medium text-primary">69元/节（2346元/34节）</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>上课地点</span>
+                                <span class="font-medium">银湖社区党群服务中心</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>服务供应商</span>
+                                <span class="font-medium text-primary cursor-pointer hover:underline" onclick="showOrg('maitian')">麦田教育</span>
+                            </div>
+                        </div>
+                        <a href="https://f.wps.cn/g/YZLrbmHs/" target="_self" class="block w-full mt-5 bg-primary/10 text-primary py-2 rounded-lg hover:bg-primary/20 transition font-medium text-center no-underline">
+                            立即报名
+                        </a>
+                        <button onclick="showCourseImage(this)" data-img="images/7.jpg" class="block w-full mt-2 bg-gray-100 text-gray-600 py-2 rounded-lg hover:bg-gray-200 transition font-medium text-center">
+                            扫码进群
+                        </button>
+                    </div>
+                </div>
+
+                <div class="course-card bg-white rounded-xl shadow-md overflow-hidden border border-gray-100">
+                    <div class="h-3 bg-gradient-to-r from-blue-400 to-indigo-500"></div>
+                    <div class="p-6">
+                        <div class="flex items-center gap-2 mb-3">
+                            <span class="bg-blue-100 text-blue-600 text-xs px-2 py-1 rounded-full">兴趣类</span>
+                            <span class="bg-gray-100 text-gray-500 text-xs px-2 py-1 rounded-full">7-12岁</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-gray-800 mb-2">双师英文律动（AI）进阶班</h3>
+                        <p class="text-red-500 text-sm mb-4">进阶英语体系教学，强化听说读写能力，衔接校内课程需求。</p>
+                        <div class="space-y-2 text-sm text-gray-600">
+                            <div class="flex justify-between">
+                                <span>上课时间</span>
+                                <span class="font-medium">周五 17:10-18:10</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>招募人数</span>
+                                <span class="font-medium">20人/班</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>服务费用</span>
+                                <span class="font-medium text-primary">79元/节（1580元/20节）</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>上课地点</span>
+                                <span class="font-medium">银湖社区党群服务中心</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>服务供应商</span>
+                                <span class="font-medium text-primary cursor-pointer hover:underline" onclick="showOrg('qingwu')">青梧智创</span>
+                            </div>
+                        </div>
+                        <a href="https://f.wps.cn/g/YZLrbmHs/" target="_self" class="block w-full mt-5 bg-primary/10 text-primary py-2 rounded-lg hover:bg-primary/20 transition font-medium text-center no-underline">
+                            立即报名
+                        </a>
+                        <button onclick="showCourseImage(this)" data-img="images/8.jpg" class="block w-full mt-2 bg-gray-100 text-gray-600 py-2 rounded-lg hover:bg-gray-200 transition font-medium text-center">
+                            扫码进群
+                        </button>
+                    </div>
+                </div>
+
+                <div class="course-card bg-white rounded-xl shadow-md overflow-hidden border border-gray-100">
+                    <div class="h-3 bg-gradient-to-r from-orange-400 to-amber-500"></div>
+                    <div class="p-6">
+                        <div class="flex items-center gap-2 mb-3">
+                            <span class="bg-orange-100 text-orange-600 text-xs px-2 py-1 rounded-full">运动类</span>
+                            <span class="bg-gray-100 text-gray-500 text-xs px-2 py-1 rounded-full">7-9岁</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-gray-800 mb-2">青少年篮球基础班</h3>
+                        <p class="text-red-500 text-sm mb-4">篮球基础技术+体能训练，团队配合练习，提升运动能力与团队意识。</p>
+                        <div class="space-y-2 text-sm text-gray-600">
+                            <div class="flex justify-between">
+                                <span>上课时间</span>
+                                <span class="font-medium">周一 17:00-18:30</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>招募人数</span>
+                                <span class="font-medium">10人/班（5人起开）</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>服务费用</span>
+                                <span class="font-medium text-primary">90元/节（1080元/12节）</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>上课地点</span>
+                                <span class="font-medium">银湖社区金碧苑小区维体健身场馆</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>服务供应商</span>
+                                <span class="font-medium text-primary cursor-pointer hover:underline" onclick="showOrg('xinggaodu')">星高度篮球</span>
+                            </div>
+                        </div>
+                        <a href="https://f.wps.cn/g/YZLrbmHs/" target="_self" class="block w-full mt-5 bg-primary/10 text-primary py-2 rounded-lg hover:bg-primary/20 transition font-medium text-center no-underline">
+                            立即报名
+                        </a>
+                        <button onclick="showCourseImage(this)" data-img="images/9.jpg" class="block w-full mt-2 bg-gray-100 text-gray-600 py-2 rounded-lg hover:bg-gray-200 transition font-medium text-center">
+                            扫码进群
+                        </button>
+                    </div>
+                </div>
+
+                <div class="course-card bg-white rounded-xl shadow-md overflow-hidden border border-gray-100">
+                    <div class="h-3 bg-gradient-to-r from-pink-400 to-rose-500"></div>
+                    <div class="p-6">
+                        <div class="flex items-center gap-2 mb-3">
+                            <span class="bg-pink-100 text-pink-600 text-xs px-2 py-1 rounded-full">兴趣类</span>
+                            <span class="bg-gray-100 text-gray-500 text-xs px-2 py-1 rounded-full">6-10岁</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-gray-800 mb-2">美术启蒙班</h3>
+                        <p class="text-red-500 text-sm mb-4">水彩、彩铅、创意绘画系统教学，培养审美与创作能力。</p>
+                        <div class="space-y-2 text-sm text-gray-600">
+                            <div class="flex justify-between">
+                                <span>上课时间</span>
+                                <span class="font-medium">周四 17:10-18:40</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>招募人数</span>
+                                <span class="font-medium">15人/班（10人起开）</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>服务费用</span>
+                                <span class="font-medium text-primary">79元/节（1580元/20节）</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>上课地点</span>
+                                <span class="font-medium">银湖社区党群服务中心</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>服务供应商</span>
+                                <span class="font-medium text-primary cursor-pointer hover:underline" onclick="showOrg('shengshi')">盛世书画</span>
+                            </div>
+                        </div>
+                        <a href="https://f.wps.cn/g/YZLrbmHs/" target="_self" class="block w-full mt-5 bg-primary/10 text-primary py-2 rounded-lg hover:bg-primary/20 transition font-medium text-center no-underline">
+                            立即报名
+                        </a>
+                        <button onclick="showCourseImage(this)" data-img="images/10.jpg" class="block w-full mt-2 bg-gray-100 text-gray-600 py-2 rounded-lg hover:bg-gray-200 transition font-medium text-center">
+                            扫码进群
+                        </button>
+                    </div>
+                </div>
+
+                <div class="course-card bg-white rounded-xl shadow-md overflow-hidden border border-gray-100">
+                    <div class="h-3 bg-gradient-to-r from-purple-400 to-fuchsia-500"></div>
+                    <div class="p-6">
+                        <div class="flex items-center gap-2 mb-3">
+                            <span class="bg-purple-100 text-purple-600 text-xs px-2 py-1 rounded-full">兴趣类</span>
+                            <span class="bg-gray-100 text-gray-500 text-xs px-2 py-1 rounded-full">6-10岁</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-gray-800 mb-2">美术进阶班</h3>
+                        <p class="text-red-500 text-sm mb-4">专业绘画技法提升，针对有基础学员强化创作能力。</p>
+                        <div class="space-y-2 text-sm text-gray-600">
+                            <div class="flex justify-between">
+                                <span>上课时间</span>
+                                <span class="font-medium">周六 16:30-18:00</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>招募人数</span>
+                                <span class="font-medium">15人/班（10人起开）</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>服务费用</span>
+                                <span class="font-medium text-primary">79元/节（1580元/20节）</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>上课地点</span>
+                                <span class="font-medium">银湖社区党群服务中心</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>服务供应商</span>
+                                <span class="font-medium text-primary cursor-pointer hover:underline" onclick="showOrg('shengshi')">盛世书画</span>
+                            </div>
+                        </div>
+                        <a href="https://f.wps.cn/g/YZLrbmHs/" target="_self" class="block w-full mt-5 bg-primary/10 text-primary py-2 rounded-lg hover:bg-primary/20 transition font-medium text-center no-underline">
+                            立即报名
+                        </a>
+                        <button onclick="showCourseImage(this)" data-img="images/11.jpg" class="block w-full mt-2 bg-gray-100 text-gray-600 py-2 rounded-lg hover:bg-gray-200 transition font-medium text-center">
+                            扫码进群
+                        </button>
+                    </div>
+                </div>
+
+                <div class="course-card bg-white rounded-xl shadow-md overflow-hidden border border-gray-100">
+                    <div class="h-3 bg-gradient-to-r from-indigo-400 to-blue-600"></div>
+                    <div class="p-6">
+                        <div class="flex items-center gap-2 mb-3">
+                            <span class="bg-indigo-100 text-indigo-600 text-xs px-2 py-1 rounded-full">兴趣类</span>
+                            <span class="bg-gray-100 text-gray-500 text-xs px-2 py-1 rounded-full">6-10岁</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-gray-800 mb-2">国际象棋班</h3>
+                        <p class="text-red-500 text-sm mb-4">棋艺入门到进阶，培养逻辑思维与专注力，锻炼策略思考能力。</p>
+                        <div class="space-y-2 text-sm text-gray-600">
+                            <div class="flex justify-between">
+                                <span>上课时间</span>
+                                <span class="font-medium">周一 17:10-18:10</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>招募人数</span>
+                                <span class="font-medium">10人/班（4人起开）</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>服务费用</span>
+                                <span class="font-medium text-primary">79元/节（1580元/20节）</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>上课地点</span>
+                                <span class="font-medium">银湖社区党群服务中心</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>服务供应商</span>
+                                <span class="font-medium text-primary cursor-pointer hover:underline" onclick="showOrg('shengshi')">盛世书画</span>
+                            </div>
+                        </div>
+                        <a href="https://f.wps.cn/g/YZLrbmHs/" target="_self" class="block w-full mt-5 bg-primary/10 text-primary py-2 rounded-lg hover:bg-primary/20 transition font-medium text-center no-underline">
+                            立即报名
+                        </a>
+                        <button onclick="showCourseImage(this)" data-img="images/12.jpg" class="block w-full mt-2 bg-gray-100 text-gray-600 py-2 rounded-lg hover:bg-gray-200 transition font-medium text-center">
+                            扫码进群
+                        </button>
+                    </div>
+                </div>
+
+                <div class="course-card bg-white rounded-xl shadow-md overflow-hidden border border-gray-100">
+                    <div class="h-3 bg-gradient-to-r from-green-500 to-emerald-600"></div>
+                    <div class="p-6">
+                        <div class="flex items-center gap-2 mb-3">
+                            <span class="bg-indigo-100 text-indigo-600 text-xs px-2 py-1 rounded-full">兴趣类</span>
+                            <span class="bg-gray-100 text-gray-500 text-xs px-2 py-1 rounded-full">6-10岁</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-gray-800 mb-2">毛笔书法班</h3>
+                        <p class="text-red-500 text-sm mb-4">笔法入门到精进，培养专注力与审美素养，传承传统文化，提升气质修养。</p>
+                        <div class="space-y-2 text-sm text-gray-600">
+                            <div class="flex justify-between">
+                                <span>上课时间</span>
+                                <span class="font-medium">周二 17:10-18:10</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>招募人数</span>
+                                <span class="font-medium">15人/班（10人起开）</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>服务费用</span>
+                                <span class="font-medium text-primary">79元/节（1580元/20节）</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>上课地点</span>
+                                <span class="font-medium">银湖社区党群服务中心</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>服务供应商</span>
+                                <span class="font-medium text-primary cursor-pointer hover:underline" onclick="showOrg('shengshi')">盛世书画</span>
+                            </div>
+                        </div>
+                        <a href="https://f.wps.cn/g/YZLrbmHs/" target="_self" class="block w-full mt-5 bg-primary/10 text-primary py-2 rounded-lg hover:bg-primary/20 transition font-medium text-center no-underline">
+                            立即报名
+                        </a>
+                        <button onclick="showCourseImage(this)" data-img="images/13.jpg" class="block w-full mt-2 bg-gray-100 text-gray-600 py-2 rounded-lg hover:bg-gray-200 transition font-medium text-center">
+                            扫码进群
+                        </button>
+                    </div>
+                </div>
+
+                <div class="course-card bg-white rounded-xl shadow-md overflow-hidden border border-gray-100">
+                    <div class="h-3 bg-gradient-to-r from-rose-400 to-pink-500"></div>
+                    <div class="p-6">
+                        <div class="flex items-center gap-2 mb-3">
+                            <span class="bg-rose-100 text-rose-600 text-xs px-2 py-1 rounded-full">兴趣类</span>
+                            <span class="bg-gray-100 text-gray-500 text-xs px-2 py-1 rounded-full">7-12岁</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-gray-800 mb-2">少儿舞蹈初级班</h3>
+                        <p class="text-red-500 text-sm mb-4">中国舞基础训练，形体塑造+舞蹈技巧学习，定期组织考级与汇演。</p>
+                        <div class="space-y-2 text-sm text-gray-600">
+                            <div class="flex justify-between">
+                                <span>上课时间</span>
+                                <span class="font-medium">周二 18:00-19:30、周六 17:00-18:30</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>招募人数</span>
+                                <span class="font-medium">9人起成班</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>服务费用</span>
+                                <span class="font-medium text-primary">90元/节（2160元/24节）</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>上课地点</span>
+                                <span class="font-medium">银湖社区党群服务中心</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>服务供应商</span>
+                                <span class="font-medium text-primary cursor-pointer hover:underline" onclick="showOrg('mengwutai')">梦舞台舞蹈</span>
+                            </div>
+                        </div>
+                        <a href="https://f.wps.cn/g/YZLrbmHs/" target="_self" class="block w-full mt-5 bg-primary/10 text-primary py-2 rounded-lg hover:bg-primary/20 transition font-medium text-center no-underline">
+                            立即报名
+                        </a>
+                        <button onclick="showCourseImage(this)" data-img="images/14.jpg" class="block w-full mt-2 bg-gray-100 text-gray-600 py-2 rounded-lg hover:bg-gray-200 transition font-medium text-center">
+                            扫码进群
+                        </button>
+                    </div>
+                </div>
+
+                <div class="course-card bg-white rounded-xl shadow-md overflow-hidden border border-gray-100">
+                    <div class="h-3 bg-gradient-to-r from-violet-400 to-purple-600"></div>
+                    <div class="p-6">
+                        <div class="flex items-center gap-2 mb-3">
+                            <span class="bg-violet-100 text-violet-600 text-xs px-2 py-1 rounded-full">兴趣类</span>
+                            <span class="bg-gray-100 text-gray-500 text-xs px-2 py-1 rounded-full">7-12岁</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-gray-800 mb-2">少儿舞蹈中级班</h3>
+                        <p class="text-red-500 text-sm mb-4">舞蹈技巧进阶提升，成品舞编排学习，适合有基础的学员深造。</p>
+                        <div class="space-y-2 text-sm text-gray-600">
+                            <div class="flex justify-between">
+                                <span>上课时间</span>
+                                <span class="font-medium">周日 09:00-12:00</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>招募人数</span>
+                                <span class="font-medium">12人起成班</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>服务费用</span>
+                                <span class="font-medium text-primary">90元/节（2160元/24节）</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>上课地点</span>
+                                <span class="font-medium">银湖社区党群服务中心</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>服务供应商</span>
+                                <span class="font-medium text-primary cursor-pointer hover:underline" onclick="showOrg('mengwutai')">梦舞台舞蹈</span>
+                            </div>
+                        </div>
+                        <a href="https://f.wps.cn/g/YZLrbmHs/" target="_self" class="block w-full mt-5 bg-primary/10 text-primary py-2 rounded-lg hover:bg-primary/20 transition font-medium text-center no-underline">
+                            立即报名
+                        </a>
+                        <button onclick="showCourseImage(this)" data-img="images/15.jpg" class="block w-full mt-2 bg-gray-100 text-gray-600 py-2 rounded-lg hover:bg-gray-200 transition font-medium text-center">
+                            扫码进群
+                        </button>
+                    </div>
+                </div>
+
+                <div class="course-card bg-white rounded-xl shadow-md overflow-hidden border border-gray-100">
+                    <div class="h-3 bg-gradient-to-r from-emerald-400 to-teal-500"></div>
+                    <div class="p-6">
+                        <div class="flex items-center gap-2 mb-3">
+                            <span class="bg-emerald-100 text-emerald-600 text-xs px-2 py-1 rounded-full">兴趣类</span>
+                            <span class="bg-gray-100 text-gray-500 text-xs px-2 py-1 rounded-full">8-9岁</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-gray-800 mb-2">文学素养（8-9岁）</h3>
+                        <p class="text-red-500 text-sm mb-4">语文阅读与文学赏析，提升语文素养与阅读理解、写作表达能力。</p>
+                        <div class="space-y-2 text-sm text-gray-600">
+                            <div class="flex justify-between">
+                                <span>上课时间</span>
+                                <span class="font-medium">周日 09:30-11:30（2节连上）</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>招募人数</span>
+                                <span class="font-medium">20人/班（5人起开）</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>服务费用</span>
+                                <span class="font-medium text-primary">60元/节（2040元/34节）</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>上课地点</span>
+                                <span class="font-medium">银湖社区党群服务中心</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>服务供应商</span>
+                                <span class="font-medium text-primary cursor-pointer hover:underline" onclick="showOrg('siqige')">思齐阁教育</span>
+                            </div>
+                        </div>
+                        <a href="https://f.wps.cn/g/YZLrbmHs/" target="_self" class="block w-full mt-5 bg-primary/10 text-primary py-2 rounded-lg hover:bg-primary/20 transition font-medium text-center no-underline">
+                            立即报名
+                        </a>
+                        <button onclick="showCourseImage(this)" data-img="images/16.jpg" class="block w-full mt-2 bg-gray-100 text-gray-600 py-2 rounded-lg hover:bg-gray-200 transition font-medium text-center">
+                            扫码进群
+                        </button>
+                    </div>
+                </div>
+
+                <div class="course-card bg-white rounded-xl shadow-md overflow-hidden border border-gray-100">
+                    <div class="h-3 bg-gradient-to-r from-emerald-400 to-teal-500"></div>
+                    <div class="p-6">
+                        <div class="flex items-center gap-2 mb-3">
+                            <span class="bg-emerald-100 text-emerald-600 text-xs px-2 py-1 rounded-full">兴趣类</span>
+                            <span class="bg-gray-100 text-gray-500 text-xs px-2 py-1 rounded-full">9-10岁</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-gray-800 mb-2">文学素养（9-10岁）</h3>
+                        <p class="text-red-500 text-sm mb-4">语文阅读与文学赏析，提升语文素养与阅读理解、写作表达能力。</p>
+                        <div class="space-y-2 text-sm text-gray-600">
+                            <div class="flex justify-between">
+                                <span>上课时间</span>
+                                <span class="font-medium">周日 14:10-16:10（2节连上）</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>招募人数</span>
+                                <span class="font-medium">20人/班（5人起开）</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>服务费用</span>
+                                <span class="font-medium text-primary">60元/节（2040元/34节）</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>上课地点</span>
+                                <span class="font-medium">银湖社区党群服务中心</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>服务供应商</span>
+                                <span class="font-medium text-primary cursor-pointer hover:underline" onclick="showOrg('siqige')">思齐阁教育</span>
+                            </div>
+                        </div>
+                        <a href="https://f.wps.cn/g/YZLrbmHs/" target="_self" class="block w-full mt-5 bg-primary/10 text-primary py-2 rounded-lg hover:bg-primary/20 transition font-medium text-center no-underline">
+                            立即报名
+                        </a>
+                        <button onclick="showCourseImage(this)" data-img="images/17.jpg" class="block w-full mt-2 bg-gray-100 text-gray-600 py-2 rounded-lg hover:bg-gray-200 transition font-medium text-center">
+                            扫码进群
+                        </button>
+                    </div>
+                </div>
+
+                <div class="course-card bg-white rounded-xl shadow-md overflow-hidden border border-gray-100">
+                    <div class="h-3 bg-gradient-to-r from-emerald-400 to-teal-500"></div>
+                    <div class="p-6">
+                        <div class="flex items-center gap-2 mb-3">
+                            <span class="bg-emerald-100 text-emerald-600 text-xs px-2 py-1 rounded-full">兴趣类</span>
+                            <span class="bg-gray-100 text-gray-500 text-xs px-2 py-1 rounded-full">10-11岁</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-gray-800 mb-2">文学素养（10-11岁）</h3>
+                        <p class="text-red-500 text-sm mb-4">语文阅读与文学赏析，提升语文素养与阅读理解、写作表达能力。</p>
+                        <div class="space-y-2 text-sm text-gray-600">
+                            <div class="flex justify-between">
+                                <span>上课时间</span>
+                                <span class="font-medium">周日 16:30-18:30（2节连上）</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>招募人数</span>
+                                <span class="font-medium">20人/班（5人起开）</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>服务费用</span>
+                                <span class="font-medium text-primary">60元/节（2040元/34节）</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>上课地点</span>
+                                <span class="font-medium">银湖社区党群服务中心</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>服务供应商</span>
+                                <span class="font-medium text-primary cursor-pointer hover:underline" onclick="showOrg('siqige')">思齐阁教育</span>
+                            </div>
+                        </div>
+                        <a href="https://f.wps.cn/g/YZLrbmHs/" target="_self" class="block w-full mt-5 bg-primary/10 text-primary py-2 rounded-lg hover:bg-primary/20 transition font-medium text-center no-underline">
+                            立即报名
+                        </a>
+                        <button onclick="showCourseImage(this)" data-img="images/18.jpg" class="block w-full mt-2 bg-gray-100 text-gray-600 py-2 rounded-lg hover:bg-gray-200 transition font-medium text-center">
+                            扫码进群
+                        </button>
+                    </div>
+                </div>
+
+                <div class="course-card bg-white rounded-xl shadow-md overflow-hidden border border-gray-100">
+                    <div class="h-3 bg-gradient-to-r from-sky-400 to-blue-500"></div>
+                    <div class="p-6">
+                        <div class="flex items-center gap-2 mb-3">
+                            <span class="bg-sky-100 text-sky-600 text-xs px-2 py-1 rounded-full">兴趣类</span>
+                            <span class="bg-gray-100 text-gray-500 text-xs px-2 py-1 rounded-full">8-9岁</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-gray-800 mb-2">逻辑思维（8-9岁）</h3>
+                        <p class="text-red-500 text-sm mb-4">数学思维拓展训练，培养逻辑推理与解题能力，激发数学学习兴趣。</p>
+                        <div class="space-y-2 text-sm text-gray-600">
+                            <div class="flex justify-between">
+                                <span>上课时间</span>
+                                <span class="font-medium">周日 14:10-16:10（2节连上）</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>招募人数</span>
+                                <span class="font-medium">20人/班（5人起开）</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>服务费用</span>
+                                <span class="font-medium text-primary">60元/节（2040元/34节）</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>上课地点</span>
+                                <span class="font-medium">银湖社区党群服务中心</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>服务供应商</span>
+                                <span class="font-medium text-primary cursor-pointer hover:underline" onclick="showOrg('siqige')">思齐阁教育</span>
+                            </div>
+                        </div>
+                        <a href="https://f.wps.cn/g/YZLrbmHs/" target="_self" class="block w-full mt-5 bg-primary/10 text-primary py-2 rounded-lg hover:bg-primary/20 transition font-medium text-center no-underline">
+                            立即报名
+                        </a>
+                        <button onclick="showCourseImage(this)" data-img="images/19.jpg" class="block w-full mt-2 bg-gray-100 text-gray-600 py-2 rounded-lg hover:bg-gray-200 transition font-medium text-center">
+                            扫码进群
+                        </button>
+                    </div>
+                </div>
+
+                <div class="course-card bg-white rounded-xl shadow-md overflow-hidden border border-gray-100">
+                    <div class="h-3 bg-gradient-to-r from-sky-400 to-blue-500"></div>
+                    <div class="p-6">
+                        <div class="flex items-center gap-2 mb-3">
+                            <span class="bg-sky-100 text-sky-600 text-xs px-2 py-1 rounded-full">兴趣类</span>
+                            <span class="bg-gray-100 text-gray-500 text-xs px-2 py-1 rounded-full">9-10岁</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-gray-800 mb-2">逻辑思维（9-10岁）</h3>
+                        <p class="text-red-500 text-sm mb-4">数学思维拓展训练，培养逻辑推理与解题能力，激发数学学习兴趣。</p>
+                        <div class="space-y-2 text-sm text-gray-600">
+                            <div class="flex justify-between">
+                                <span>上课时间</span>
+                                <span class="font-medium">周日 16:30-18:30（2节连上）</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>招募人数</span>
+                                <span class="font-medium">20人/班（5人起开）</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>服务费用</span>
+                                <span class="font-medium text-primary">60元/节（2040元/34节）</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>上课地点</span>
+                                <span class="font-medium">银湖社区党群服务中心</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>服务供应商</span>
+                                <span class="font-medium text-primary cursor-pointer hover:underline" onclick="showOrg('siqige')">思齐阁教育</span>
+                            </div>
+                        </div>
+                        <a href="https://f.wps.cn/g/YZLrbmHs/" target="_self" class="block w-full mt-5 bg-primary/10 text-primary py-2 rounded-lg hover:bg-primary/20 transition font-medium text-center no-underline">
+                            立即报名
+                        </a>
+                        <button onclick="showCourseImage(this)" data-img="images/20.jpg" class="block w-full mt-2 bg-gray-100 text-gray-600 py-2 rounded-lg hover:bg-gray-200 transition font-medium text-center">
+                            扫码进群
+                        </button>
+                    </div>
+                </div>
+
+                <div class="course-card bg-white rounded-xl shadow-md overflow-hidden border border-gray-100">
+                    <div class="h-3 bg-gradient-to-r from-sky-400 to-blue-500"></div>
+                    <div class="p-6">
+                        <div class="flex items-center gap-2 mb-3">
+                            <span class="bg-sky-100 text-sky-600 text-xs px-2 py-1 rounded-full">兴趣类</span>
+                            <span class="bg-gray-100 text-gray-500 text-xs px-2 py-1 rounded-full">10-11岁</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-gray-800 mb-2">逻辑思维（10-11岁）</h3>
+                        <p class="text-red-500 text-sm mb-4">数学思维拓展训练，培养逻辑推理与解题能力，激发数学学习兴趣。</p>
+                        <div class="space-y-2 text-sm text-gray-600">
+                            <div class="flex justify-between">
+                                <span>上课时间</span>
+                                <span class="font-medium">周日 09:30-11:30（2节连上）</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>招募人数</span>
+                                <span class="font-medium">20人/班（5人起开）</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>服务费用</span>
+                                <span class="font-medium text-primary">60元/节（2040元/34节）</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>上课地点</span>
+                                <span class="font-medium">银湖社区党群服务中心</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>服务供应商</span>
+                                <span class="font-medium text-primary cursor-pointer hover:underline" onclick="showOrg('siqige')">思齐阁教育</span>
+                            </div>
+                        </div>
+                        <a href="https://f.wps.cn/g/YZLrbmHs/" target="_self" class="block w-full mt-5 bg-primary/10 text-primary py-2 rounded-lg hover:bg-primary/20 transition font-medium text-center no-underline">
+                            立即报名
+                        </a>
+                        <button onclick="showCourseImage(this)" data-img="images/21.jpg" class="block w-full mt-2 bg-gray-100 text-gray-600 py-2 rounded-lg hover:bg-gray-200 transition font-medium text-center">
+                            扫码进群
+                        </button>
+                    </div>
+                </div>
+
+                <div class="course-card bg-white rounded-xl shadow-md overflow-hidden border border-gray-100">
+                    <div class="h-3 bg-gradient-to-r from-cyan-400 to-sky-500"></div>
+                    <div class="p-6">
+                        <div class="flex items-center gap-2 mb-3">
+                            <span class="bg-cyan-100 text-cyan-600 text-xs px-2 py-1 rounded-full">兴趣类</span>
+                            <span class="bg-gray-100 text-gray-500 text-xs px-2 py-1 rounded-full">7-10岁</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-gray-800 mb-2">可视化编程</h3>
+                        <p class="text-red-500 text-sm mb-4">图形化编程进阶学习，创作动画与小游戏，培养计算思维与创新能力。</p>
+                        <div class="space-y-2 text-sm text-gray-600">
+                            <div class="flex justify-between">
+                                <span>上课时间</span>
+                                <span class="font-medium">周二、周五 18:05-19:05</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>招募人数</span>
+                                <span class="font-medium">10人/班（5人起开）</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>服务费用</span>
+                                <span class="font-medium text-primary">50元/节（1700元/34节）</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>上课地点</span>
+                                <span class="font-medium">银湖社区党群服务中心</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>服务供应商</span>
+                                <span class="font-medium text-primary cursor-pointer hover:underline" onclick="showOrg('siqige')">思齐阁教育</span>
+                            </div>
+                        </div>
+                        <a href="https://f.wps.cn/g/YZLrbmHs/" target="_self" class="block w-full mt-5 bg-primary/10 text-primary py-2 rounded-lg hover:bg-primary/20 transition font-medium text-center no-underline">
+                            立即报名
+                        </a>
+                        <button onclick="showCourseImage(this)" data-img="images/22.jpg" class="block w-full mt-2 bg-gray-100 text-gray-600 py-2 rounded-lg hover:bg-gray-200 transition font-medium text-center">
+                            扫码进群
+                        </button>
+                    </div>
+                </div>
+
+                <div class="course-card bg-white rounded-xl shadow-md overflow-hidden border border-gray-100">
+                    <div class="h-3 bg-gradient-to-r from-fuchsia-400 to-pink-500"></div>
+                    <div class="p-6">
+                        <div class="flex items-center gap-2 mb-3">
+                            <span class="bg-fuchsia-100 text-fuchsia-600 text-xs px-2 py-1 rounded-full">兴趣类</span>
+                            <span class="bg-gray-100 text-gray-500 text-xs px-2 py-1 rounded-full">7-10岁</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-gray-800 mb-2">动漫美术</h3>
+                        <p class="text-red-500 text-sm mb-4">动漫角色设计与绘画技巧学习，结合创意创作，提升美术综合能力。</p>
+                        <div class="space-y-2 text-sm text-gray-600">
+                            <div class="flex justify-between">
+                                <span>上课时间</span>
+                                <span class="font-medium">周六 09:30-11:30（2节连上）</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>招募人数</span>
+                                <span class="font-medium">10人/班（5人起开）</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>服务费用</span>
+                                <span class="font-medium text-primary">50元/节（1700元/34节）</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>上课地点</span>
+                                <span class="font-medium">银湖社区党群服务中心</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>服务供应商</span>
+                                <span class="font-medium text-primary cursor-pointer hover:underline" onclick="showOrg('siqige')">思齐阁教育</span>
+                            </div>
+                        </div>
+                        <a href="https://f.wps.cn/g/YZLrbmHs/" target="_self" class="block w-full mt-5 bg-primary/10 text-primary py-2 rounded-lg hover:bg-primary/20 transition font-medium text-center no-underline">
+                            立即报名
+                        </a>
+                        <button onclick="showCourseImage(this)" data-img="images/23.jpg" class="block w-full mt-2 bg-gray-100 text-gray-600 py-2 rounded-lg hover:bg-gray-200 transition font-medium text-center">
+                            扫码进群
+                        </button>
+                    </div>
+                </div>
+
+                <div class="course-card bg-white rounded-xl shadow-md overflow-hidden border border-gray-100">
+                    <div class="h-3 bg-gradient-to-r from-green-500 to-emerald-600"></div>
+                    <div class="p-6">
+                        <div class="flex items-center gap-2 mb-3">
+                            <span class="bg-green-100 text-green-600 text-xs px-2 py-1 rounded-full">运动类</span>
+                            <span class="bg-gray-100 text-gray-500 text-xs px-2 py-1 rounded-full">青少年/成人</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-gray-800 mb-2">羽毛球团体培训班</h3>
+                        <p class="text-red-500 text-sm mb-4">专业教练小班教学，规范动作提升球技，含场馆费用，惠民价格，0 基础入门，新生优先。</p>
+                        <div class="space-y-2 text-sm text-gray-600">
+                            <div class="flex justify-between">
+                                <span>上课时间</span>
+                                <span class="font-medium">工作日晚/周末/寒暑假</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>招募人数</span>
+                                <span class="font-medium">6人/班</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>服务费用</span>
+                                <span class="font-medium text-primary">69元/小时（2760元/40小时）</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>上课地点</span>
+                                <span class="font-medium">银湖社区羽毛球馆</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>服务供应商</span>
+                                <span class="font-medium text-primary cursor-pointer hover:underline" onclick="showOrg('aiyu')">爱羽羽毛球</span>
+                            </div>
+                        </div>
+                        <a href="https://f.wps.cn/g/YZLrbmHs/" target="_self" class="block w-full mt-5 bg-primary/10 text-primary py-2 rounded-lg hover:bg-primary/20 transition font-medium text-center no-underline">
+                            立即报名
+                        </a>
+                        <button onclick="showCourseImage(this)" data-img="images/24.jpg" class="block w-full mt-2 bg-gray-100 text-gray-600 py-2 rounded-lg hover:bg-gray-200 transition font-medium text-center">
+                            扫码进群
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 成人阶段 -->
+        <section id="panel-adult" class="course-panel hidden">
+            <div class="flex items-center justify-between mb-6">
+                <h2 class="text-2xl font-bold text-gray-800">成人项目（18岁以上）</h2>
+                <span class="text-gray-500 text-sm">共 7 个项目</span>
+            </div>
+            <div class="flex gap-2 mb-6" id="filter-adult">
+                <button onclick="filterCourses('adult', 'all')" class="filter-btn filter-btn-active" data-filter="all">全部</button>
+                <button onclick="filterCourses('adult', '兴趣类')" class="filter-btn" data-filter="兴趣类">兴趣类</button>
+                <button onclick="filterCourses('adult', '运动类')" class="filter-btn" data-filter="运动类">运动类</button>
+            </div>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="course-card bg-white rounded-xl shadow-md overflow-hidden border border-gray-100">
+                    <div class="h-3 bg-gradient-to-r from-green-400 to-emerald-500"></div>
+                    <div class="p-6">
+                        <div class="flex items-center gap-2 mb-3">
+                            <span class="bg-green-100 text-green-600 text-xs px-2 py-1 rounded-full">运动类</span>
+                            <span class="bg-gray-100 text-gray-500 text-xs px-2 py-1 rounded-full">成人</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-gray-800 mb-2">乒乓球成人班</h3>
+                        <p class="text-red-500 text-sm mb-4">成人乒乓球基础与进阶训练，健身娱乐兼顾，提升运动技能。</p>
+                        <div class="space-y-2 text-sm text-gray-600">
+                            <div class="flex justify-between">
+                                <span>上课时间</span>
+                                <span class="font-medium">周三、周四 16:10-17:10</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>招募人数</span>
+                                <span class="font-medium">8人/班（4人起开）</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>服务费用</span>
+                                <span class="font-medium text-primary">69元/节（2346元/34节）</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>上课地点</span>
+                                <span class="font-medium">银湖社区党群服务中心</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>服务供应商</span>
+                                <span class="font-medium text-primary cursor-pointer hover:underline" onclick="showOrg('maitian')">麦田教育</span>
+                            </div>
+                        </div>
+                        <a href="https://f.wps.cn/g/YZLrbmHs/" target="_self" class="block w-full mt-5 bg-primary/10 text-primary py-2 rounded-lg hover:bg-primary/20 transition font-medium text-center no-underline">
+                            立即报名
+                        </a>
+                        <button onclick="showCourseImage(this)" data-img="images/25.jpg" class="block w-full mt-2 bg-gray-100 text-gray-600 py-2 rounded-lg hover:bg-gray-200 transition font-medium text-center">
+                            扫码进群
+                        </button>
+                    </div>
+                </div>
+
+                <div class="course-card bg-white rounded-xl shadow-md overflow-hidden border border-gray-100">
+                    <div class="h-3 bg-gradient-to-r from-rose-400 to-pink-500"></div>
+                    <div class="p-6">
+                        <div class="flex items-center gap-2 mb-3">
+                            <span class="bg-rose-100 text-rose-600 text-xs px-2 py-1 rounded-full">兴趣类</span>
+                            <span class="bg-gray-100 text-gray-500 text-xs px-2 py-1 rounded-full">成人</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-gray-800 mb-2">中国舞成人班（日班）</h3>
+                        <p class="text-red-500 text-sm mb-4">成人中国舞系统教学，塑形美体，提升气质，第一节免费试课，第二节19.9元优惠。</p>
+                        <div class="space-y-2 text-sm text-gray-600">
+                            <div class="flex justify-between">
+                                <span>上课时间</span>
+                                <span class="font-medium">周三 10:00-12:00</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>招募人数</span>
+                                <span class="font-medium">5人起成班</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>服务费用</span>
+                                <span class="font-medium text-primary">60元/节（739.9元/14节）</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>上课地点</span>
+                                <span class="font-medium">银湖社区党群服务中心</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>服务供应商</span>
+                                <span class="font-medium text-primary cursor-pointer hover:underline" onclick="showOrg('mengwutai')">梦舞台舞蹈</span>
+                            </div>
+                        </div>
+                        <a href="https://f.wps.cn/g/YZLrbmHs/" target="_self" class="block w-full mt-5 bg-primary/10 text-primary py-2 rounded-lg hover:bg-primary/20 transition font-medium text-center no-underline">
+                            立即报名
+                        </a>
+                        <button onclick="showCourseImage(this)" data-img="images/26.jpg" class="block w-full mt-2 bg-gray-100 text-gray-600 py-2 rounded-lg hover:bg-gray-200 transition font-medium text-center">
+                            扫码进群
+                        </button>
+                    </div>
+                </div>
+
+                <div class="course-card bg-white rounded-xl shadow-md overflow-hidden border border-gray-100">
+                    <div class="h-3 bg-gradient-to-r from-purple-400 to-violet-500"></div>
+                    <div class="p-6">
+                        <div class="flex items-center gap-2 mb-3">
+                            <span class="bg-purple-100 text-purple-600 text-xs px-2 py-1 rounded-full">兴趣类</span>
+                            <span class="bg-gray-100 text-gray-500 text-xs px-2 py-1 rounded-full">成人</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-gray-800 mb-2">中国舞成人班（夜校）</h3>
+                        <p class="text-red-500 text-sm mb-4">适合上班族下班后学习，放松身心提升气质，第一节免费试课，第二节19.9元优惠。</p>
+                        <div class="space-y-2 text-sm text-gray-600">
+                            <div class="flex justify-between">
+                                <span>上课时间</span>
+                                <span class="font-medium">周三 19:30-21:30</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>招募人数</span>
+                                <span class="font-medium">5人起成班</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>服务费用</span>
+                                <span class="font-medium text-primary">60元/节（739.9元/14节）</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>上课地点</span>
+                                <span class="font-medium">银湖社区党群服务中心</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>服务供应商</span>
+                                <span class="font-medium text-primary cursor-pointer hover:underline" onclick="showOrg('mengwutai')">梦舞台舞蹈</span>
+                            </div>
+                        </div>
+                        <a href="https://f.wps.cn/g/YZLrbmHs/" target="_self" class="block w-full mt-5 bg-primary/10 text-primary py-2 rounded-lg hover:bg-primary/20 transition font-medium text-center no-underline">
+                            立即报名
+                        </a>
+                        <button onclick="showCourseImage(this)" data-img="images/27.jpg" class="block w-full mt-2 bg-gray-100 text-gray-600 py-2 rounded-lg hover:bg-gray-200 transition font-medium text-center">
+                            扫码进群
+                        </button>
+                    </div>
+                </div>
+
+                <div class="course-card bg-white rounded-xl shadow-md overflow-hidden border border-gray-100">
+                    <div class="h-3 bg-gradient-to-r from-fuchsia-400 to-pink-600"></div>
+                    <div class="p-6">
+                        <div class="flex items-center gap-2 mb-3">
+                            <span class="bg-fuchsia-100 text-fuchsia-600 text-xs px-2 py-1 rounded-full">兴趣类</span>
+                            <span class="bg-gray-100 text-gray-500 text-xs px-2 py-1 rounded-full">成人</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-gray-800 mb-2">爵士舞成人班（夜校）</h3>
+                        <p class="text-red-500 text-sm mb-4">动感爵士舞教学，燃脂塑形，释放压力，第一节免费试课，第二节19.9元优惠。</p>
+                        <div class="space-y-2 text-sm text-gray-600">
+                            <div class="flex justify-between">
+                                <span>上课时间</span>
+                                <span class="font-medium">周四 19:30-21:30</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>招募人数</span>
+                                <span class="font-medium">8人起成班</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>服务费用</span>
+                                <span class="font-medium text-primary">60元/节（739.9元/14节）</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>上课地点</span>
+                                <span class="font-medium">银湖社区党群服务中心</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>服务供应商</span>
+                                <span class="font-medium text-primary cursor-pointer hover:underline" onclick="showOrg('mengwutai')">梦舞台舞蹈</span>
+                            </div>
+                        </div>
+                        <a href="https://f.wps.cn/g/YZLrbmHs/" target="_self" class="block w-full mt-5 bg-primary/10 text-primary py-2 rounded-lg hover:bg-primary/20 transition font-medium text-center no-underline">
+                            立即报名
+                        </a>
+                        <button onclick="showCourseImage(this)" data-img="images/28.jpg" class="block w-full mt-2 bg-gray-100 text-gray-600 py-2 rounded-lg hover:bg-gray-200 transition font-medium text-center">
+                            扫码进群
+                        </button>
+                    </div>
+                </div>
+
+                <div class="course-card bg-white rounded-xl shadow-md overflow-hidden border border-gray-100">
+                    <div class="h-3 bg-gradient-to-r from-emerald-400 to-teal-500"></div>
+                    <div class="p-6">
+                        <div class="flex items-center gap-2 mb-3">
+                            <span class="bg-emerald-100 text-emerald-600 text-xs px-2 py-1 rounded-full">运动类</span>
+                            <span class="bg-gray-100 text-gray-500 text-xs px-2 py-1 rounded-full">成人</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-gray-800 mb-2">瑜伽成人班（夜校）</h3>
+                        <p class="text-red-500 text-sm mb-4">舒缓瑜伽课程，放松肩颈腰背，缓解工作疲劳，改善睡眠质量。</p>
+                        <div class="space-y-2 text-sm text-gray-600">
+                            <div class="flex justify-between">
+                                <span>上课时间</span>
+                                <span class="font-medium">周一、周三 19:30-20:30</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>招募人数</span>
+                                <span class="font-medium">15人起成班</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>服务费用</span>
+                                <span class="font-medium text-primary">39元/节（468元/12节）</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>上课地点</span>
+                                <span class="font-medium">银湖社区党群服务中心</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>服务供应商</span>
+                                <span class="font-medium text-primary cursor-pointer hover:underline" onclick="showOrg('mengwutai')">梦舞台舞蹈</span>
+                            </div>
+                        </div>
+                        <a href="https://f.wps.cn/g/YZLrbmHs/" target="_self" class="block w-full mt-5 bg-primary/10 text-primary py-2 rounded-lg hover:bg-primary/20 transition font-medium text-center no-underline">
+                            立即报名
+                        </a>
+                        <button onclick="showCourseImage(this)" data-img="images/29.jpg" class="block w-full mt-2 bg-gray-100 text-gray-600 py-2 rounded-lg hover:bg-gray-200 transition font-medium text-center">
+                            扫码进群
+                        </button>
+                    </div>
+                </div>
+
+                <div class="course-card bg-white rounded-xl shadow-md overflow-hidden border border-gray-100">
+                    <div class="h-3 bg-gradient-to-r from-amber-400 to-orange-500"></div>
+                    <div class="p-6">
+                        <div class="flex items-center gap-2 mb-3">
+                            <span class="bg-amber-100 text-amber-600 text-xs px-2 py-1 rounded-full">兴趣类</span>
+                            <span class="bg-gray-100 text-gray-500 text-xs px-2 py-1 rounded-full">成人</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-gray-800 mb-2">葫芦丝中级班</h3>
+                        <p class="text-red-500 text-sm mb-4">葫芦丝进阶演奏教学，经典民乐曲目学习，适合有基础的中老年文艺爱好者。</p>
+                        <div class="space-y-2 text-sm text-gray-600">
+                            <div class="flex justify-between">
+                                <span>上课时间</span>
+                                <span class="font-medium">周四 10:00-11:30</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>招募人数</span>
+                                <span class="font-medium">15人/班（8人起开）</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>服务费用</span>
+                                <span class="font-medium text-primary">29.9元/节（299元/10节）</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>上课地点</span>
+                                <span class="font-medium">银湖社区党群服务中心</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>服务供应商</span>
+                                <span class="font-medium text-primary cursor-pointer hover:underline" onclick="showOrg('xiaoshan')">小山影业</span>
+                            </div>
+                        </div>
+                        <a href="https://f.wps.cn/g/YZLrbmHs/" target="_self" class="block w-full mt-5 bg-primary/10 text-primary py-2 rounded-lg hover:bg-primary/20 transition font-medium text-center no-underline">
+                            立即报名
+                        </a>
+                        <button onclick="showCourseImage(this)" data-img="images/30.jpg" class="block w-full mt-2 bg-gray-100 text-gray-600 py-2 rounded-lg hover:bg-gray-200 transition font-medium text-center">
+                            扫码进群
+                        </button>
+                    </div>
+                </div>
+
+                <div class="course-card bg-white rounded-xl shadow-md overflow-hidden border border-gray-100">
+                    <div class="h-3 bg-gradient-to-r from-green-500 to-emerald-600"></div>
+                    <div class="p-6">
+                        <div class="flex items-center gap-2 mb-3">
+                            <span class="bg-green-100 text-green-600 text-xs px-2 py-1 rounded-full">运动类</span>
+                            <span class="bg-gray-100 text-gray-500 text-xs px-2 py-1 rounded-full">青少年/成人</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-gray-800 mb-2">羽毛球团体培训班</h3>
+                        <p class="text-red-500 text-sm mb-4">成人羽毛球技能提升，小班教学含场馆费，健身社交两不误，0 基础入门，新生优先。</p>
+                        <div class="space-y-2 text-sm text-gray-600">
+                            <div class="flex justify-between">
+                                <span>上课时间</span>
+                                <span class="font-medium">工作日晚/周末/寒暑假</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>招募人数</span>
+                                <span class="font-medium">6人/班</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>服务费用</span>
+                                <span class="font-medium text-primary">69元/小时（2760元/40小时）</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>上课地点</span>
+                                <span class="font-medium">银湖社区羽毛球馆</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>服务供应商</span>
+                                <span class="font-medium text-primary cursor-pointer hover:underline" onclick="showOrg('aiyu')">爱羽羽毛球</span>
+                            </div>
+                        </div>
+                        <a href="https://f.wps.cn/g/YZLrbmHs/" target="_self" class="block w-full mt-5 bg-primary/10 text-primary py-2 rounded-lg hover:bg-primary/20 transition font-medium text-center no-underline">
+                            立即报名
+                        </a>
+                        <button onclick="showCourseImage(this)" data-img="images/31.jpg" class="block w-full mt-2 bg-gray-100 text-gray-600 py-2 rounded-lg hover:bg-gray-200 transition font-medium text-center">
+                            扫码进群
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 底部说明 -->
+        <div class="mt-16 mb-10 bg-white rounded-2xl shadow-md p-8 border border-gray-100">
+            <h3 class="text-xl font-bold text-gray-800 mb-4 text-center">报名须知</h3>
+            <div class="max-w-3xl mx-auto text-sm text-gray-600 space-y-2">
+                <p>1. 本页面内容仅用于项目、服务信息展示，不构成服务邀约。</p>
+                <p>2. 所有项目收费由服务供应商确定，最终费用以服务商实际收费为准，相关服务履约责任由服务商承担。</p>
+                <p>3. 开班人数不足则不予开班，相关事宜以实际开班结果为准。</p>
+                <p>4. 服务周期：2026年9月1日至2027年1月31日（部分项目周期不同，以实际为准）。</p>
+                <p>5. 咨询方式：银湖社区党群服务中心25923510、25923429。</p>
+            </div>
+        </div>
+    </main>
+
+    <!-- 机构详情弹窗 -->
+    <div id="orgModal" class="fixed inset-0 bg-black/50 z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-lg w-full max-h-[90vh] overflow-y-auto relative fade-in">
+            <button onclick="closeOrgModal()" class="absolute top-4 right-4 text-gray-400 hover:text-gray-600 text-2xl leading-none w-8 h-8 flex items-center justify-center rounded-full hover:bg-gray-100 transition">×</button>
+            <div class="p-8">
+                <div class="mb-6">
+                    <h3 class="text-xl font-bold text-gray-800" id="modal-name">机构名称</h3>
+                    <p class="text-gray-500 text-sm" id="modal-type">服务类型</p>
+                </div>
+                <div class="bg-gray-50 rounded-xl p-4 mb-6 space-y-2">
+                    <div class="flex items-center gap-2 text-sm">
+                        <span class="text-gray-500">联系人：</span>
+                        <span class="font-medium text-gray-700" id="modal-contact">-</span>
+                    </div>
+                    <div class="flex items-center gap-2 text-sm">
+                        <span class="text-gray-500">联系电话：</span>
+                        <span class="font-medium text-gray-700" id="modal-phone">-</span>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="font-bold text-gray-800 mb-2">机构简介</h4>
+                    <p class="text-gray-600 text-sm leading-relaxed" id="modal-intro">-</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 课程图片弹窗 -->
+    <div id="imageModal" class="fixed inset-0 bg-black/70 z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto relative fade-in">
+            <button onclick="closeImageModal()" class="absolute top-4 right-4 text-gray-400 hover:text-gray-600 text-2xl leading-none w-8 h-8 flex items-center justify-center rounded-full hover:bg-gray-100 transition z-10">×</button>
+            <div class="p-6">
+                <h3 class="text-xl font-bold text-gray-800 mb-4" id="courseImageTitle">课程图片</h3>
+                <img id="courseImage" src="" alt="课程图片" class="w-full rounded-xl">
+            </div>
+        </div>
+    </div>
+
+    <!-- 页脚 -->
+    <footer class="bg-gray-800 text-gray-400 py-8">
+        <div class="max-w-6xl mx-auto px-6 text-center text-sm">
+            <p>© 银湖社区党群服务中心 版权所有</p>
+            <p class="mt-2">2026年下半年“政府+商业+公益”多元化运营服务项目</p>
+        </div>
+    </footer>
+
+    <script>
+        // 机构信息数据
+        const orgs = {
+            maitian: {
+                name: "深圳市荷鑫文化科技发展有限公司（麦田教育）",
+                type: "艺术综合教育",
+                contact: "杜老师",
+                phone: "18824665318",
+                intro: "麦田教育成立于 2017 年，是博宁现代国学院的升级品牌，坐落于风光旖旎的银湖之滨，环境雅致、名师汇聚，是一所专注于提升少年儿童艺术修养的综合型艺术教育中心，开设书法、美术、小主持、围棋、乒乓球等课程。在麦田，我们始终秉持 “言必信，行必果” 的理念，无论是对教学质量的严格把控，还是对学生个性发展的悉心关注，都以切实行动践行承诺，让孩子们在被肯定、被欣赏的滋养中茁壮成长，实现自我超越。在麦田，艺术不只是一门课程，更是生活的一部分、心灵滋养的源泉，我们引领孩子步入艺术殿堂，感受艺术无尽之美，开启博雅智慧之门；我们相信每个孩子都是独一无二的，都蕴藏着无限潜能，通过小班授课与个性化教学方案，引导学生探索自我，激发创造力与批判性思维，不仅教会他们如何学习，更教会他们如何思考、如何创作、如何践行。"
+            },
+            qingwu: {
+                name: "深圳市罗湖区青梧智创教育咨询中心",
+                type: "少儿英语教育",
+                contact: "李老师",
+                phone: "13538057317",
+                intro: "本中心为 KissABC 官方经销商，2023 年起入驻银湖社区，参与 “政府 + 公益 + 商业” 共建运营，始终保持零投诉、零纠纷；团队深耕少儿原版英语阅读及 KET、PET 教学近十年，践行二语习得教学理念，以 AI 双师沉浸式课堂贴合校内英文律动教学体系，实现家校顺畅衔接。项目面向 4-12 岁儿童开设初阶、进阶英文律动小班制主题活动课，通过原版阅读、律动游戏、音乐剧等趣味形式开展教学，普惠收费；同步开展公益讲座、免费资源普惠等服务，全程接受社区监管，用心打造社区家门口的优质少儿英语听说读写素质教育体系。"
+            },
+            xinggaodu: {
+                name: "深圳市星高度体育文化发展有限公司",
+                type: "篮球体育培训",
+                contact: "黄教练",
+                phone: "17817532551",
+                intro: "星高度篮球俱乐部成立于 2022 年 12 月 25 日，拥有一支由数名国家级认证专业教练组成的团队，提供儿童启蒙篮球、青少儿篮球等培训服务，发展模式新颖，坚持体教结合的方针，将传统体育培训行业与当前社会环境趋势相融合，量身定制专业培训方案，让学员充分感受体育的魅力；师资力量雄厚，教练均毕业于全国各体育类高校，或来自省体校、退役运动员，全部持有专业教练员证书，具备教学资格，同时长期与多家体育培训机构及各省体校开展合作、输送专业运动员，愿为广大群众及社会各界提供全方位的系列体育服务，使体育真正成为人民生活中的有机组成部分。课程设计充分考虑儿童生理与心理成长特点，独家提出 “小篮球体适能” 概念，以体适能训练迎合学生运动素质发展的敏感期，全面提高学生的平衡、灵敏、协调、速度等基础运动素质；在兴趣保护方面，我们深知兴趣是学生参与体育的最好引路人，课程精心设计激趣点，运用体育游戏等方式开展教学，让每节课都有汗水、有笑声、有收获；在技能打磨方面，课程创新性提出 “第二课堂” 概念，突破场地与场景限制，设计适合学生在家庭及社区进行的小篮球练习手段，保证篮球能力扎实提升，并配合学生运动成长档案，让训练效果看得见。"
+            },
+            shengshi: {
+                name: "深圳天元盛世文化传媒有限公司",
+                type: "书画艺术教育",
+                contact: "李老师",
+                phone: "13537747718",
+                intro: "盛世书画 & 铭师教育，十一年老牌艺术机构，2015 年成立，口碑沉淀、值得信赖；机构资质雄厚，系中国美术学院指定书法美术考级机构（专业人才培养）、国家级博物馆战略合作伙伴（传统文化传播）、清水河街道文体中心及银湖社区艺术课堂共建单位（全民艺术普及）、写生中国青少年艺术文化中心深圳总部（青少年美学教育）。教学成果丰硕，学员实力突出：学员征战教育部白名单赛事 —— 希望颂全国青少年书画艺术大展，美术类斩获全国特金奖，在校内、校外多轮希望颂书法赛事中，多人摘得特金奖、一等奖等重磅荣誉；作为中国美术学院书法、美术等级考试定点考点，大量学员顺利通关考级，多名学员达到书法、美术专业最高级别 10 级水平。专业的教学质量、稳定的师资队伍，赢得学员一致认可，作为专业艺术机构，我们始终走在行业前列，持续引领、不断精进。"
+            },
+            mengwutai: {
+                name: "深圳市梦舞台文化传播有限公司",
+                type: "舞蹈艺术教育",
+                contact: "吴老师",
+                phone: "15602989611",
+                intro: "梦舞台专注 3-16 岁少儿形体塑造与舞蹈素养培育，是广受好评的专业舞蹈教育机构；师资团队均毕业于专业舞蹈院校，教学经验扎实，坚持趣味启蒙、因材施教的理念，摒弃枯燥刻板的训练方式，以寓教于乐的课堂唤醒孩子对舞蹈的兴趣，提升节奏感与舞台表现力，塑造自信开朗的性格。中心开设少儿舞蹈启蒙、中国舞、民族舞及成人古典舞课程，实行小班精细化授课，每学期定期组织舞蹈考级、文艺汇演及赛事交流活动，为学员搭建多元化展示平台；我们坚守以舞育人的初心，在教授舞蹈技艺、培养孩子专注力的同时，让孩子于轻松愉悦的学习氛围中感受舞蹈艺术之美，磨砺坚韧品格，实现形体、气质与综合素养的全面成长。"
+            },
+            aiyu: {
+                name: "深圳爱羽羽毛球俱乐部有限公司",
+                type: "羽毛球体育培训",
+                contact: "李教练",
+                phone: "15989333159",
+                intro: "深圳爱羽羽毛球俱乐部有限公司成立于 2020 年 5 月 11 日，是深圳本地专业的羽毛球运动教育与体育活动运营品牌，专注青少年羽毛球专项培训，同时承接各类体育赛事、文体活动的组织与策划工作，深耕大众体育与青少年运动素养培育领域。爱羽始终秉持专业育人、以体树人的初心，坚守严谨负责的教学准则，注重科学训练与因材施教，尊重每位学员的运动基础与成长节奏，通过精细化教学，规范羽毛球基础动作、提升专项技能，锤炼运动体魄与竞技心态；在爱羽，运动不仅是技能的学习，更是毅力、专注与品格的培养，俱乐部以专业教学赋能成长，以优质赛事与活动搭建展示平台，让学员在运动中收获自信、锤炼意志、突破自我，养成热爱运动、坚持自律的良好习惯，助力青少年全面健康成长。"
+            },
+            xiaoshan: {
+                name: "深圳小山影业发展有限公司",
+                type: "文化艺术活动",
+                contact: "赵老师",
+                phone: "13510525422",
+                intro: "深圳小山影业 2013 年创立于深圳罗湖，是一家多媒体策划公司，业务涵盖文化活动策划、舞台造型策划、婚庆策划、企业形象策划、市场营销策划、会议策划、展览展示策划、礼仪策划及摄影服务等；本项目由深圳小山影业发展有限公司联合银湖社区共同打造，在社区葫芦丝基础普及课程之上开设进阶中级教学班，特邀葫芦丝学会理事张莉老师授课，系统讲授葫芦丝演奏技巧与乐理知识，教习经典民乐曲目，面向社区文艺爱好者开放。"
+            },
+            yinchuang: {
+                name: "深圳市音创世纪文化传播有限公司",
+                type: "语言艺术教育",
+                contact: "梁老师",
+                phone: "18520872904",
+                intro: "音创世纪坐落于宝安核心区域，是一家专注少儿语言艺术与音乐素养培养的特色艺术教育机构，主打小主持人特色课程，同步开设各类乐器课程，专注用专业、有趣、高效的教学，助力孩子全面提升气质与综合素养。机构核心王牌课程——小主持人，拥有独家独特、趣味十足的课程体系，告别枯燥的传统背稿式教学。我们把口才训练、语言表达、舞台表演、镜头表现力、礼仪气质融入趣味课堂，通过情景游戏、故事演绎、模拟主持、舞台即兴表达、脱口秀练习等丰富形式，让孩子爱开口、敢表达、会说话。课堂不机械、不枯燥，内容层层递进、科学系统，贴合孩子的认知规律和成长特点。从基础的吐字发音、普通话纠正、气息训练，到语感培养、情绪表达、逻辑表达、台风气场、舞台实战，全方位打磨孩子的语言能力，真正做到趣味学口才，专业练主持。我们始终相信，每个孩子都自带表达天赋。在轻松、鼓励、欣赏式的课堂氛围中，孩子不断突破胆怯、建立自信，提升情商、逻辑思维与临场应变能力。不止教会孩子主持技巧，更帮助孩子练就大方谈吐、优雅气质和出色的公众表达能力，受益学习与生活。"
+            },
+            siqige: {
+                name: "深圳市思齐阁教育科技有限公司",
+                type: "综合素养教育",
+                contact: "儿童成长营客服",
+                phone: "13138160013",
+                intro: "“儿童成长营” 是深圳市思齐阁教育科技有限公司专门面向全市各党群社区 “公益 + 运营” 板块打造的项目，实行月收费、先学后付制度，从根本上规避了预收费、收费高、难监管、易跑路等行业不稳定现象；项目依托党群服务中心阵地，通过引入优质师资与标准化课程体系，既降低了家庭的教育支出负担，也提升了社区教育服务的专业度与满意度。目前，“儿童成长营” 已形成涵盖艺术素养、科学启蒙、体能拓展及社会实践等多元领域的课程体系，并建立起严格的师资准入与服务质量监控机制，确保每一堂课都兼顾公益普惠与高质量教学的双重要求；自 2024 年 4 月启动至 2026 年 8 月末，项目累计服务辖区儿童超过 50000 人次，已有近 30 家党群服务中心加入该计划，福田、龙华、南山、罗湖各区均设有教学点并稳定运营。"
+            }
+        };
+
+        // 切换课程分类
+        function switchTab(category) {
+            document.querySelectorAll('.course-panel').forEach(panel => {
+                panel.classList.add('hidden');
+                panel.classList.remove('fade-in');
+            });
+
+            ['children', 'teen', 'adult'].forEach(tab => {
+                const el = document.getElementById('tab-' + tab);
+                el.classList.remove('tab-active');
+                el.classList.add('text-gray-600', 'hover:bg-gray-100');
+            });
+
+            const targetPanel = document.getElementById('panel-' + category);
+            targetPanel.classList.remove('hidden');
+            setTimeout(() => targetPanel.classList.add('fade-in'), 10);
+
+            const activeTab = document.getElementById('tab-' + category);
+            activeTab.classList.add('tab-active');
+            activeTab.classList.remove('text-gray-600', 'hover:bg-gray-100');
+
+            // 重置二级筛选为"全部"
+            filterCourses(category, 'all');
+        }
+
+        // 二级筛选：全部 / 兴趣类 / 运动类
+        function filterCourses(category, filter) {
+            // 更新筛选按钮激活状态
+            const filterBar = document.getElementById('filter-' + category);
+            if (filterBar) {
+                filterBar.querySelectorAll('.filter-btn').forEach(btn => {
+                    if (btn.dataset.filter === filter) {
+                        btn.classList.add('filter-btn-active');
+                    } else {
+                        btn.classList.remove('filter-btn-active');
+                    }
+                });
+            }
+
+            // 遍历当前面板的课程卡片，根据类别标签显示/隐藏
+            const panel = document.getElementById('panel-' + category);
+            if (!panel) return;
+            const cards = panel.querySelectorAll('.course-card');
+            cards.forEach(card => {
+                // 读取卡片内第一个类别标签（兴趣类/运动类）
+                const tag = card.querySelector('.flex.items-center.gap-2.mb-3 span:first-child');
+                const tagText = tag ? tag.textContent.trim() : '';
+                if (filter === 'all' || tagText === filter) {
+                    card.style.display = '';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        // 显示机构详情弹窗
+        function showOrg(key) {
+            const org = orgs[key];
+            if (!org) return;
+            
+            document.getElementById('modal-name').textContent = org.name;
+            document.getElementById('modal-type').textContent = org.type;
+            document.getElementById('modal-contact').textContent = org.contact;
+            document.getElementById('modal-phone').textContent = org.phone;
+            document.getElementById('modal-intro').textContent = org.intro;
+            
+            const modal = document.getElementById('orgModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.classList.add('modal-open');
+        }
+
+        // 关闭机构详情弹窗
+        function closeOrgModal() {
+            const modal = document.getElementById('orgModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.classList.remove('modal-open');
+        }
+
+        // 点击遮罩关闭弹窗
+        document.getElementById('orgModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeOrgModal();
+            }
+        });
+
+        // 按ESC键关闭弹窗
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeOrgModal();
+                closeImageModal();
+            }
+        });
+        // 显示课程图片弹窗
+        function showCourseImage(btn) {
+            const card = btn.closest('.course-card');
+            const title = card.querySelector('h3').textContent;
+            const imgUrl = btn.getAttribute('data-img') || 'https://picsum.photos/seed/' + encodeURIComponent(title) + '/800/600';
+            document.getElementById('courseImageTitle').textContent = title;
+            document.getElementById('courseImage').src = imgUrl;
+            const modal = document.getElementById('imageModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.classList.add('modal-open');
+        }
+        // 关闭课程图片弹窗
+        function closeImageModal() {
+            const modal = document.getElementById('imageModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.classList.remove('modal-open');
+        }
+        // 点击遮罩关闭课程图片弹窗
+        document.getElementById('imageModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeImageModal();
+            }
+        });
+    </script>
+
+</body>
+</html>
